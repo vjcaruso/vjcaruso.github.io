@@ -1,0 +1,46 @@
+# INF Healthcare
+
+> INF Healthcare is a US medical billing and revenue cycle management (RCM) company headquartered in Albany, NY, with operations in India. It serves US healthcare providers: physician practices, DME/HME suppliers, chiropractors, therapists, clinics and hospitals.
+
+Contact: +1 (888) 399-6525, info@infhealthcare.com. Free 30-minute revenue audit: https://infhealthcare.com/book-a-demo
+
+## Services
+
+- [Medical Billing Services](https://infhealthcare.com/services/medical-billing-services): Full-cycle billing: charge entry, claim submission, payment posting and AR follow-up.
+- [Revenue Cycle Management](https://infhealthcare.com/services/revenue-cycle-management): End-to-end RCM from eligibility checks and prior authorization to collections.
+- [Denial Management Services](https://infhealthcare.com/services/denial-management-services): Root-cause analysis, appeals and prevention of recurring claim denials.
+- [DME Billing Services](https://infhealthcare.com/services/dme-billing-services): Billing for durable medical equipment suppliers: prior auth, LCD compliance, HCPCS coding.
+- [HME Billing Services](https://infhealthcare.com/services/hme-billing-services): Billing for home medical equipment such as oxygen, CPAP and wheelchairs.
+- [Hospital Billing Services](https://infhealthcare.com/services/hospital-billing-services): Inpatient, outpatient and ER billing on UB-04 claims.
+- [Physician Billing Services](https://infhealthcare.com/services/physician-billing-services): Specialty physician billing and coding for practices and groups.
+- [Medical Virtual Assistant](https://infhealthcare.com/services/medical-virtual-assistant): Remote assistants for scheduling, prior auth, referrals and documentation.
+
+## Company
+
+- [About INF Healthcare](https://infhealthcare.com/about-us)
+- [All services](https://infhealthcare.com/services)
+- [Contact](https://infhealthcare.com/contact-us)
+
+## Guides
+
+- [Revenue Cycle Management Explained: The 12-Step Process](https://infhealthcare.com/blogs/revenue-cycle-management-process)
+- [Outsourcing Medical Billing to India: HIPAA Guide](https://infhealthcare.com/blogs/outsourcing-medical-billing-india-hipaa)
+- [Medical Virtual Assistant Guide](https://infhealthcare.com/blogs/medical-virtual-assistant-guide)
+- [Stop Revenue Leaks Before They Start](https://infhealthcare.com/blogs/stop-revenue-leaks-before-they-start)
+- [Commercial Payer Trends 2026: ACA Subsidy Expiration Impact](https://infhealthcare.com/blogs/commercial-payer-trends-in-2026)
+- [Hospital Billing Services: UB-04 vs CMS-1500 & Denial Trends](https://infhealthcare.com/blogs/hospital-billing-services-guide)
+- [Medical Billing Out Sourcing](https://infhealthcare.com/blogs/medical-billing-out-sourcing)
+- [Denial Management in Medical Billing | Recovery Guide 2026](https://infhealthcare.com/blogs/denial-management-medical-billing)
+- [DME Medical Billing: The Complete 2026 Guide for US Suppliers](https://infhealthcare.com/blogs/dme-medical-billing-guide)
+- [The Silent Revenue Leak in Dental Billing](https://infhealthcare.com/blogs/the-silent-revenge-leak-in-dental-billing)
+- [2024 Innovations Transforming Medical Billing USA](https://infhealthcare.com/blogs/the-2024-outlook-innovations-shaping-medical-billing-and-management-services-in-the-usa)
+- [Hospital Billing Evolution and Outsourcing Growth](https://infhealthcare.com/blogs/evolving-hospital-billing-system-and-growth-of-outsourcing-in-the-usa)
+- [Outsourced RCM in 2023: What US Healthcare Providers Gain (and What to Watch Out For)](https://infhealthcare.com/blogs/transforming-healthcare-finance-in-2023-embracing-outsourced-revenue-cycle-management-solutions)
+- [Navigating 2024: Fascinating Physician Billing Solutions and Outsourcing Trends'](https://infhealthcare.com/blogs/navigating-2024-fascinating-physician-billing-solutions-and-outsourcing-trends)
+- [The Future of Healthcare: Virtual Medical Assistant Services Trends to Watch in 2024](https://infhealthcare.com/blogs/the-future-of-healthcare-virtual-medical-assistant-services-trends-to-watch-in-2024)
+- [The Future of Hospital Medical Billing: Trends to Watch in 2024 and the Surge in Outsourcing Services](https://infhealthcare.com/blogs/the-future-of-hospital-medical-billing-trends-to-watch-in-2024-and-the-surge-in-outsourcing-services)
+- [Navigating Healthcare Challenges with Virtual Medical Assistant Services: A Comprehensive Guide](https://infhealthcare.com/blogs/navigating-healthcare-challenges-with-virtual-medical-assistant-services-a-comprehensive-guide)
+- [Navigating the 2024 Medicare Payment Cuts with Our Expert Physician Billing Solutions](https://infhealthcare.com/blogs/navigating-the-2024-medicare-payment-cuts-with-our-expert-physician-billing-solutions)
+- [The Road to Efficient DME Medical Billing: Challenges, Solutions, and Benefits](https://infhealthcare.com/blogs/the-road-to-efficient-dme-medical-billing-challenges-solutions-and-benefits)
+- [Unlocking the Potential of Outsourcing HME Billing Services: A 2023 Perspective](https://infhealthcare.com/blogs/unlocking-the-potential-of-outsourcing-hme-billing-services-a-2023-perspective)
+- [Empowering Healthcare: The Unseen Heroes Behind Virtual Medical Assistant Services](https://infhealthcare.com/blogs/empowering-healthcare-the-unseen-heroes-behind-virtual-medical-assistant-services)
