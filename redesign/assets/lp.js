@@ -16,6 +16,14 @@
     if (v) attr[k] = v;
   });
 
+  /* ---------- ad mode: paid visitors get a distraction-free page (no menu, no exit links) ---------- */
+  const paid = attr.gclid || attr.gbraid || attr.wbraid || /^(cpc|ppc|paid|paidsearch|display)$/i.test(attr.utm_medium || '');
+  if (paid) {
+    document.documentElement.classList.add('ad-mode');
+    const logo = $('header a[aria-label="INF Healthcare home"]');
+    if (logo) { logo.removeAttribute('href'); logo.setAttribute('aria-disabled', 'true'); }
+  }
+
   /* ---------- keyword-matched headline (message match with the ad) ----------
      Final URL suffix in Google Ads:  kw={keyword}&utm_term={keyword}
      Only whitelisted headlines are ever shown; the raw keyword is never printed. */
