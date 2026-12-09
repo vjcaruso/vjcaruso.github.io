@@ -31,47 +31,49 @@
   if (h1 && match) h1.innerHTML = match.html;
   attr.landing_variant = match ? match.id : 'default';
 
-  /* ---------- multi-step form ---------- */
+  /* ---------- two-step form: contact first (the lead), details second (qualification) ---------- */
   const form = $('[data-lp-form]');
   if (form) {
     Object.entries(attr).forEach(([k, v]) => { const i = form.elements[k]; if (i) i.value = v; });
-    const steps = $$('[data-step]', form);
+    if (match && match.id === 'dme' && form.elements.specialty) form.elements.specialty.value = 'DME / HME supplier';
     const bar = $('[data-step-bar]', form), label = $('[data-step-label]', form);
-    let cur = 1;
-    const go = (n) => {
-      cur = n;
-      steps.forEach((s) => s.classList.toggle('hidden', +s.dataset.step !== n));
-      bar.style.width = (n / 3 * 100) + '%';
-      label.textContent = 'Step ' + n + ' of 3';
-      const first = $('[data-step="' + n + '"] input, [data-step="' + n + '"] button', form);
-      if (n === 3 && first && window.matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
-      track('lp_form_step', { step: n });
-      if (window.gsap) gsap.from($('[data-step="' + n + '"]', form), { x: 24, opacity: 0, duration: 0.45, ease: 'power3.out' });
+    const s1 = $('[data-step="1"]', form), s2 = $('[data-step="2"]', form);
+    let started = false;
+    $$('input', s1).forEach((i) => i.addEventListener('input', () => { if (!started) { started = true; track('lp_form_start'); } }));
+
+    $$('[data-chips]', form).forEach((g) => $$('[data-chip-val]', g).forEach((b) => b.addEventListener('click', () => {
+      const on = !b.classList.contains('is-selected');
+      $$('[data-chip-val]', g).forEach((x) => x.classList.remove('is-selected'));
+      b.classList.toggle('is-selected', on);
+      form.elements[g.dataset.chips].value = on ? b.dataset.chipVal : '';
+    })));
+
+    const payload = () => Object.fromEntries(new FormData(form).entries());
+    const done = (qualified) => {
+      const d = payload();
+      if (qualified) track('lead_qualified', { form_id: 'lp-rcm', specialty: d.specialty || '', claim_volume: d.claim_volume || '', denial_rate: d.denial_rate || '' });
+      // Production: PATCH the lead created in step 1 with these details, then go to /thank-you.
+      $$('[data-step], [data-form-head], [data-form-trust]', form).forEach((el) => el.classList.add('hidden'));
+      const fn = $('[data-first-name]', form); if (fn && d.name) fn.textContent = d.name.trim().split(/\s+/)[0] + ', you’re';
+      const t = $('[data-thanks]', form); t.classList.remove('hidden'); t.classList.add('flex');
+      if (window.gsap) gsap.from(t, { y: 16, opacity: 0, duration: 0.5, ease: 'power3.out' });
     };
-    $$('[data-field]', form).forEach((group) => {
-      $$('[data-choice]', group).forEach((btn) => btn.addEventListener('click', () => {
-        $$('[data-choice]', group).forEach((b) => b.classList.toggle('is-selected', b === btn));
-        form.elements[group.dataset.field].value = btn.dataset.choice;
-        if (cur === 1) track('lp_form_start', { org: btn.dataset.choice });
-        setTimeout(() => go(cur + 1), 180);
-      }));
-    });
-    $$('[data-back]', form).forEach((b) => b.addEventListener('click', () => go(Math.max(1, cur - 1))));
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const bad = $$('[data-step="3"] input[required]', form).find((i) => !i.checkValidity());
+      const bad = $$('input[required]', s1).find((i) => !i.checkValidity());
       if (bad) { bad.reportValidity(); return; }
-      const data = Object.fromEntries(new FormData(form).entries());
-      // Lead event for GTM -> Google Ads conversion. No PHI is collected on this form.
-      track('generate_lead', { form_id: 'lp-rcm', org: data.org, collections: data.collections, health_score: data.health_score || '', landing_variant: data.landing_variant });
-      // Production: POST `data` to the lead endpoint, then redirect to /thank-you for a clean conversion URL.
-      const t = $('[data-thanks]', form);
-      $$('[data-step]', form).forEach((el) => el.classList.add('hidden'));
-      $('[data-step-bar]', form).parentElement.classList.add('hidden');
-      $$(':scope > ul, :scope > div:first-child', form).forEach((el) => el.classList.add('hidden'));
-      t.classList.remove('hidden', 'absolute', '-inset-3', 'p-3'); t.classList.add('flex');
+      const d = payload();
+      // Step 1 is the conversion: name, phone, business and email are captured even if step 2 is skipped.
+      track('generate_lead', { form_id: 'lp-rcm', landing_variant: d.landing_variant, health_score: d.health_score || '' });
+      // Production: POST `d` to the lead endpoint here.
+      s1.classList.add('hidden'); s2.classList.remove('hidden');
+      bar.style.width = '100%'; label.textContent = 'Step 2 of 2 (optional)';
+      if (window.gsap) gsap.from(s2, { x: 24, opacity: 0, duration: 0.45, ease: 'power3.out' });
       const sticky = $('[data-sticky-cta]'); if (sticky) sticky.remove();
     });
+    $('[data-finish]', form).addEventListener('click', () => done(true));
+    $('[data-skip]', form).addEventListener('click', () => { track('lead_details_skipped'); done(false); });
   }
 
   /* ---------- RCM health check ---------- */
