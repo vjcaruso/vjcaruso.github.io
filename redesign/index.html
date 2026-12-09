@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>INF Healthcare | Medical Billing &amp; RCM Services (Redesign Demo)</title>
+<meta name="description" content="HIPAA-compliant medical billing and RCM for US practices, DME/HME suppliers and hospitals.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="icon" href="./assets/img/INF-Healthcare.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does INF Healthcare charge?", "acceptedAnswer": {"@type": "Answer", "text": "Medical billing and RCM is 4% to 8% of monthly collections, set after a free 30-minute audit based on specialty, volume and scope. Virtual assistants are priced hourly or per full-time assistant. There is no setup fee and no long-term contract."}}, {"@type": "Question", "name": "Is outsourcing billing to a team in India HIPAA-compliant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when it is done properly. INF Healthcare is incorporated in Albany, New York, signs a Business Associate Agreement with every client, and runs every workflow on encrypted systems with role-based access and regular HIPAA training."}}, {"@type": "Question", "name": "Which billing software do you work in?", "acceptedAnswer": {"@type": "Answer", "text": "We work inside your existing system, including Brightree, NikoHealth, athenahealth, Epic, eClinicalWorks, AdvancedMD, Tebra and others. There is no data migration."}}, {"@type": "Question", "name": "How long does onboarding take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually days, and never more than 3 weeks. We get access to your billing system and clearinghouse, review open AR and payer setup, and agree a cut-over date while older claims are worked down in parallel."}}, {"@type": "Question", "name": "How fast do you work denials?", "acceptedAnswer": {"@type": "Answer", "text": "Appeals go out within 48 hours of a denial, and every denial is logged by reason code and payer so recurring causes are fixed upstream."}}]}</script>
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+<header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+  <div class="nav-shell mx-auto flex max-w-site items-center justify-between gap-4 rounded-full border border-slate-200/70 bg-white/90 py-2 pl-4 pr-2 backdrop-blur-xl sm:pl-6">
+    <a href="./" class="flex shrink-0 items-center" aria-label="INF Healthcare home">
+      <img src="./assets/img/INF-healthcare-logo.webp" alt="INF Healthcare" class="h-9 w-auto sm:h-10" width="150" height="40">
+    </a>
+    <nav aria-label="Primary" class="hidden items-center gap-6 lg:flex">
+      <div class="group relative">
+        <a href="./services/" class="link-u inline-flex items-center gap-1.5 rounded px-1 py-1 text-[15px] font-medium text-slate-600 hover:text-teal-900">Services <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180" aria-hidden="true"></i></a>
+        <div class="invisible absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <div class="grid grid-cols-2 gap-1 rounded-3xl border border-slate-200 bg-white p-3 shadow-lift"><a href="./services/denial-management-services/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-shield-heart " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">Denial Management</span><span class="block text-xs text-slate-500">Appeals sent within 48 hrs</span></span></a><a href="./services/hospital-billing-services/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-hospital " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">Hospital Billing</span><span class="block text-xs text-slate-500">Clean claims in 24 hrs</span></span></a><a href="./services/revenue-cycle-management/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-arrows-spin " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">Revenue Cycle Management</span><span class="block text-xs text-slate-500">One team, end to end</span></span></a><a href="./services/medical-billing-services/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-file-invoice-dollar " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">Medical Billing</span><span class="block text-xs text-slate-500">Scrubbed before submission</span></span></a><a href="./services/medical-virtual-assistant/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-headset " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">Medical Virtual Assistant</span><span class="block text-xs text-slate-500">$3–5K/mo saved per role</span></span></a><a href="./services/physician-billing-services/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-user-doctor " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">Physician Billing</span><span class="block text-xs text-slate-500">Specialty-trained coders</span></span></a><a href="./services/hme-billing-services/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-lungs " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">HME Billing</span><span class="block text-xs text-slate-500">96%+ clean claim rate</span></span></a><a href="./services/dme-billing-services/" class="group/i flex items-start gap-3 rounded-2xl p-3 hover:bg-teal-50"><span class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-wheelchair " aria-hidden="true"></i></span><span><span class="block text-sm font-semibold text-teal-900">DME Billing</span><span class="block text-xs text-slate-500">Brightree &amp; NikoHealth fluent</span></span></a></div>
+        </div>
+      </div>
+      <a href="./pricing/" class="link-u rounded px-1 py-1 text-[15px] font-medium text-slate-600 hover:text-teal-900">Pricing</a>
+      <a href="./about/" class="link-u rounded px-1 py-1 text-[15px] font-medium text-slate-600 hover:text-teal-900">About</a>
+      <a href="./blogs/" class="link-u rounded px-1 py-1 text-[15px] font-medium text-slate-600 hover:text-teal-900">Insights</a>
+      <a href="./contact/" class="link-u rounded px-1 py-1 text-[15px] font-medium text-slate-600 hover:text-teal-900">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:+18883996525" class="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-teal-900 hover:bg-teal-50 xl:inline-flex"><i class="fa-solid fa-phone text-xs" aria-hidden="true"></i> <span class="tabular-nums">+1 (888) 399-6525</span></a>
+      <a href="./contact/" class="btn-primary hidden !py-2.5 sm:inline-flex">Free audit <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+      <button id="menu-btn" type="button" class="relative z-[60] inline-flex h-11 w-11 items-center justify-center rounded-full bg-teal-900 text-white lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><i class="fa-solid fa-bars " aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="menu-panel fixed inset-0 z-[55] flex flex-col justify-between bg-teal-900 px-6 pb-10 pt-28 lg:hidden">
+    <nav aria-label="Mobile"><a href="./services/" class="block py-2 font-display text-4xl font-bold text-white sm:text-5xl">Services</a><a href="./pricing/" class="block py-2 font-display text-4xl font-bold text-white sm:text-5xl">Pricing</a><a href="./about/" class="block py-2 font-display text-4xl font-bold text-white sm:text-5xl">About</a><a href="./blogs/" class="block py-2 font-display text-4xl font-bold text-white sm:text-5xl">Insights</a><a href="./contact/" class="block py-2 font-display text-4xl font-bold text-white sm:text-5xl">Contact</a></nav>
+    <div class="space-y-3 text-teal-200"><a href="tel:+18883996525" class="block text-lg font-semibold text-white">+1 (888) 399-6525</a><a href="mailto:info@infhealthcare.com" class="block">info@infhealthcare.com</a>
+      <a href="./contact/" class="btn-primary mt-4 w-full">Book a free audit <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a></div>
+  </div>
+</header>
+<main id="main">
+
+<section data-hero class="grain relative overflow-hidden bg-teal-900 text-white">
+  <div class="blob -right-40 -top-40 h-[560px] w-[560px] bg-teal-400/30"></div>
+  <div class="blob -bottom-60 left-1/4 h-[480px] w-[480px] bg-mint/10"></div>
+  <div class="rings absolute -right-[20%] top-0 h-[140%] w-[90%] opacity-70"></div>
+  <div class="wrap relative grid items-center gap-14 pb-40 pt-36 sm:pt-44 lg:grid-cols-12 lg:pb-56 lg:pt-48">
+    <div class="lg:col-span-7">
+      <p data-hero-fade class="eyebrow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-mint"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span>Medical billing &amp; RCM · Since 2019</p>
+      <h1 data-hero-title class="h-display mt-7 text-white">Medical billing that pays for itself.</h1>
+      <p data-hero-fade class="lede mt-7 max-w-xl text-teal-100">HIPAA-compliant billing and revenue cycle management for US practices, DME/HME suppliers and hospitals. 4–8% of collections, no setup fee, no long-term contract.</p>
+      <div data-hero-fade class="mt-10 flex flex-wrap gap-3">
+        <a href="contact/" class="btn-primary">Book a free audit <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+        <a href="pricing/" class="btn-ghost-light">See pricing</a>
+      </div>
+      <div data-hero-fade class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-teal-200">
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-shield-halved text-mint" aria-hidden="true"></i> HIPAA · BAA signed</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-users text-mint" aria-hidden="true"></i> 65+ US providers</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-location-dot text-mint" aria-hidden="true"></i> Albany &amp; New York, NY</span>
+      </div>
+    </div>
+    <div class="relative lg:col-span-5">
+      <div data-hero-media class="relative mx-auto aspect-[4/5] w-full max-w-[320px] sm:max-w-[420px]">
+        <div class="absolute inset-0 rounded-[48%_52%_46%_54%/55%_45%_55%_45%] bg-gradient-to-br from-teal-400/60 to-teal-800"></div>
+        <img src="assets/img/about-us.webp" alt="INF Healthcare billing specialist" class="relative h-full w-full rounded-[48%_52%_46%_54%/55%_45%_55%_45%] object-cover object-top" width="420" height="525">
+        
+  <div data-chip class="chip float-a absolute left-0 top-[14%] sm:-left-10"><span class="ico"><i class="fa-solid fa-clock " aria-hidden="true"></i></span>Appeals sent in 48 hrs</div>
+  <div data-chip class="chip float-b absolute right-0 top-[38%] sm:-right-8"><span class="ico"><i class="fa-solid fa-circle-check " aria-hidden="true"></i></span>96%+ HME clean claims</div>
+  <div data-chip class="chip float-c absolute left-0 bottom-[18%] sm:-left-6"><span class="ico"><i class="fa-solid fa-laptop-medical " aria-hidden="true"></i></span>Works inside your EHR</div>
+  <div data-chip class="chip float-a absolute bottom-[2%] right-[6%]"><span class="ico"><i class="fa-solid fa-shield-halved " aria-hidden="true"></i></span>HIPAA · BAA signed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative z-10 -mt-24 lg:-mt-36">
+  <div class="wrap">
+    <div data-reveal class="card grid gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14">
+      <div class="lg:col-span-5">
+        <p class="eyebrow text-teal-500">Why INF Healthcare</p>
+        <h2 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-teal-900 sm:text-4xl">US-registered. India-operated. 40–60% lower cost than local billing.</h2>
+        <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Incorporated in Albany, New York, with a dedicated billing team since 2019. The cost advantage of offshore billing, with the compliance standards of a US firm.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-y-8 lg:col-span-7"><div class="border-l border-slate-200 pl-5 sm:pl-8">
+  <p class="font-display text-4xl font-extrabold tracking-tight text-teal-900 sm:text-5xl lg:text-[56px]"><span data-count="65">65</span><span class="text-crimson">+</span></p>
+  <p class="mt-2 text-sm text-slate-600">US providers served today</p></div><div class="border-l border-slate-200 pl-5 sm:pl-8">
+  <p class="font-display text-4xl font-extrabold tracking-tight text-teal-900 sm:text-5xl lg:text-[56px]"><span data-count="96">96</span><span class="text-crimson">%+</span></p>
+  <p class="mt-2 text-sm text-slate-600">HME clean claim rate</p></div><div class="border-l border-slate-200 pl-5 sm:pl-8">
+  <p class="font-display text-4xl font-extrabold tracking-tight text-teal-900 sm:text-5xl lg:text-[56px]"><span data-count="48">48</span><span class="text-crimson"> hrs</span></p>
+  <p class="mt-2 text-sm text-slate-600">Denial appeal turnaround</p></div><div class="border-l border-slate-200 pl-5 sm:pl-8">
+  <p class="font-display text-4xl font-extrabold tracking-tight text-teal-900 sm:text-5xl lg:text-[56px]"><span data-count="2019">2019</span><span class="text-crimson"></span></p>
+  <p class="mt-2 text-sm text-slate-600">Serving US providers since</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 sm:py-28">
+  <div class="wrap text-center"><p class="eyebrow text-teal-500">Fluent in the software you already use</p></div>
+  <div class="marquee mt-8 overflow-hidden"><ul class="marquee-track flex w-max gap-4 py-3"><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/brightree.webp" alt="brightree" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/athenahealth.webp" alt="athenahealth" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/epic.webp" alt="epic" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/eclinicalworks.webp" alt="eclinicalworks" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/advancedmd.webp" alt="advancedmd" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/tebra.webp" alt="tebra" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/trizetto.webp" alt="trizetto" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/officeally.webp" alt="officeally" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/chirospring.webp" alt="chirospring" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/genesis.webp" alt="genesis" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/mdsmedical.webp" alt="mdsmedical" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/brightree.webp" alt="brightree" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/athenahealth.webp" alt="athenahealth" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/epic.webp" alt="epic" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/eclinicalworks.webp" alt="eclinicalworks" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/advancedmd.webp" alt="advancedmd" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/tebra.webp" alt="tebra" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/trizetto.webp" alt="trizetto" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/officeally.webp" alt="officeally" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/chirospring.webp" alt="chirospring" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/genesis.webp" alt="genesis" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li><li aria-hidden="true" class="flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl bg-white px-5 shadow-card"><img src="assets/img/logos/mdsmedical.webp" alt="mdsmedical" class="max-h-8 w-auto max-w-full object-contain" loading="lazy"></li></ul></div>
+</section>
+
+<section class="bg-teal-50 py-24 sm:py-32" id="services">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-32">
+        <div class=" max-w-3xl">
+  <p class="eyebrow text-teal-500">Services</p>
+  <h2 data-split class="h-section mt-4 text-teal-900">Eight services. One revenue cycle team.</h2>
+  <p data-reveal class="lede mt-5 text-slate-600">From the first eligibility check to the last AR follow-up, one accountable team works inside your software.</p>
+</div>
+        <div class="relative mt-10 hidden lg:block">
+          <span class="absolute -left-5 top-0 h-full w-0.5 rounded bg-teal-200"></span>
+          <span data-svc-progress class="absolute -left-5 top-0 h-full w-0.5 rounded bg-crimson"></span>
+          <ol class="divide-y divide-teal-200/70"><li><a href="#svc-denial-management-services" data-svc-target="svc-denial-management-services" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="true">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">01</span>Denial Management</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-hospital-billing-services" data-svc-target="svc-hospital-billing-services" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">02</span>Hospital Billing</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-revenue-cycle-management" data-svc-target="svc-revenue-cycle-management" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">03</span>Revenue Cycle Management</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-medical-billing-services" data-svc-target="svc-medical-billing-services" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">04</span>Medical Billing</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-medical-virtual-assistant" data-svc-target="svc-medical-virtual-assistant" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">05</span>Medical Virtual Assistant</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-physician-billing-services" data-svc-target="svc-physician-billing-services" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">06</span>Physician Billing</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-hme-billing-services" data-svc-target="svc-hme-billing-services" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">07</span>HME Billing</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li><li><a href="#svc-dme-billing-services" data-svc-target="svc-dme-billing-services" class="svc-item relative flex items-center justify-between gap-4 py-3.5 font-display text-lg font-semibold text-slate-500 transition-colors hover:text-teal-900" aria-current="false">
+  <span><span class="mr-3 font-mono text-xs text-teal-500">08</span>DME Billing</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i><span class="bar"></span></a></li></ol>
+        </div>
+        <a href="services/" class="btn-ghost mt-10">All services <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+    <div data-svc-cards class="space-y-6 lg:col-span-7">
+<article id="svc-denial-management-services" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-Denial-Management.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-clock " aria-hidden="true"></i></span>Appeals sent within 48 hrs</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-shield-heart " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">Denial Management Services</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Most practices have a 15–25% denial rate and don&#x27;t know it. We find root causes, file appeals within 48 hours, and fix the upstream issues so the same denials stop recurring.</p>
+    <a href="services/denial-management-services/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore denial management <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-hospital-billing-services" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-Hospital-Billing.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-bolt " aria-hidden="true"></i></span>Clean claims in 24 hrs</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-hospital " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">Hospital Billing Services</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">UB-04 claims, facility coding and high-volume payer follow-up for inpatient, outpatient and ER, with clean claims submitted within 24 hours of charge entry.</p>
+    <a href="services/hospital-billing-services/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore hospital billing <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-revenue-cycle-management" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-Revenue-Cycle-Management.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-chart-line " aria-hidden="true"></i></span>One team, end to end</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-arrows-spin " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">Revenue Cycle Management</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Eligibility, prior auth tracking, charge capture, claims, payment posting and AR follow-up, managed end to end by one accountable team.</p>
+    <a href="services/revenue-cycle-management/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore revenue cycle management <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-medical-billing-services" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-Medical-Billing.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-circle-check " aria-hidden="true"></i></span>Scrubbed before submission</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-file-invoice-dollar " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">Medical Billing Services</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Full-cycle billing for practices, specialty clinics and multi-provider groups, with rigorous pre-submission scrubbing for fewer rejections and faster payment.</p>
+    <a href="services/medical-billing-services/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore medical billing <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-medical-virtual-assistant" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-Medical-Virtual-Assistant.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-piggy-bank " aria-hidden="true"></i></span>$3–5K/mo saved per role</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-headset " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">Medical Virtual Assistant</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">A remote assistant trained on your EHR for scheduling, prior auth follow-up, referrals and documentation. Typically $3,000–$5,000/month saved per role.</p>
+    <a href="services/medical-virtual-assistant/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore virtual assistants <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-physician-billing-services" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-Physician-Billing-Header.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-stethoscope " aria-hidden="true"></i></span>Specialty-trained coders</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-user-doctor " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">Physician Billing Services</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Specialty-trained billing across primary care, cardiology, orthopedics, psychiatry and more, with coders who know the E/M documentation rules.</p>
+    <a href="services/physician-billing-services/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore physician billing <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-hme-billing-services" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-HME-Billing.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-circle-check " aria-hidden="true"></i></span>96%+ clean claim rate</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-lungs " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">HME Billing Services</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Oxygen, wheelchairs, CPAP and more, with precise HCPCS coding and CMN documentation. HME clients see a 96%+ clean claim rate.</p>
+    <a href="services/hme-billing-services/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore HME billing <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article id="svc-dme-billing-services" data-svc-card class="card group grid overflow-hidden p-2 sm:grid-cols-5">
+  <div class="relative overflow-hidden rounded-[20px] sm:col-span-2">
+    <img src="assets/img/services/Services-DME-Billing.webp" alt="" loading="lazy" class="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:aspect-auto">
+    <span class="chip absolute bottom-3 left-3 !py-2 !text-xs"><span class="ico !h-6 !w-6"><i class="fa-solid fa-laptop-medical " aria-hidden="true"></i></span>Brightree &amp; NikoHealth fluent</span>
+  </div>
+  <div class="p-5 sm:col-span-3 sm:p-7">
+    <div class="flex items-center gap-3"><span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-900"><i class="fa-solid fa-wheelchair " aria-hidden="true"></i></span>
+      <h3 class="h-card text-teal-900">DME Billing Services</h3></div>
+    <p class="mt-4 text-[15px] leading-relaxed text-slate-600">Prior auth, ABN rules and LCD policies handled before the claim goes out, by a team fluent in Brightree, NikoHealth and the other leading DME platforms.</p>
+    <a href="services/dme-billing-services/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-crimson">Explore DME billing <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="py-24 sm:py-32">
+  <div class="wrap space-y-28 sm:space-y-36">
+<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+  <div class="relative ">
+    <div data-img-reveal class="relative mx-auto aspect-square max-w-[520px] overflow-hidden rounded-full bg-teal-100">
+      <img data-parallax="-8" src="assets/img/Services.webp" alt="" loading="lazy" class="h-[115%] w-full object-cover">
+    </div>
+    <div class="float-b absolute right-0 sm:-right-4 bottom-4 sm:bottom-10"><div class="w-64 rounded-2xl bg-white p-4 text-left shadow-lift">
+  <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">Denial · CO-197</p>
+  <p class="mt-1 font-display text-sm font-bold text-teal-900">Missing prior authorization</p>
+  <div class="mt-3 space-y-2 text-xs">
+    <div class="flex items-center justify-between"><span class="text-slate-600">Root cause found</span><i class="fa-solid fa-circle-check text-teal-500" aria-hidden="true"></i></div>
+    <div class="flex items-center justify-between"><span class="text-slate-600">Corrected &amp; appealed</span><i class="fa-solid fa-circle-check text-teal-500" aria-hidden="true"></i></div>
+    <div class="flex items-center justify-between"><span class="text-slate-600">Upstream fix logged</span><i class="fa-solid fa-circle-check text-teal-500" aria-hidden="true"></i></div>
+  </div>
+  <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-teal-100"><div class="h-full w-[92%] rounded-full bg-teal-500"></div></div>
+  <p class="mt-1.5 text-right font-mono text-[10px] text-slate-500">Sent within 48 hrs</p></div></div>
+  </div>
+  <div class="">
+    <p class="eyebrow text-teal-500">Denials</p>
+    <h3 data-split class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-teal-900 sm:text-[44px]">Denials worked in 48 hours, then fixed at the source</h3>
+    <p data-reveal class="lede mt-5 text-slate-600">Every denial is logged by reason code and payer. Appeals go out within 48 hours, and the root cause (eligibility, authorization, coding or documentation) gets fixed upstream so it stops recurring.</p>
+    <ul data-reveal-group class="mt-8 space-y-3"><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Reason-code and payer trend reporting</li><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Medicare redetermination deadlines tracked</li><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Aged AR (90+ days) worked down in parallel</li></ul>
+  </div>
+</div>
+<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+  <div class="relative lg:order-2">
+    <div data-img-reveal class="relative mx-auto aspect-square max-w-[520px] overflow-hidden rounded-full bg-teal-100">
+      <img data-parallax="-8" src="assets/img/services/Services-DME-Billing.webp" alt="" loading="lazy" class="h-[115%] w-full object-cover">
+    </div>
+    <div class="float-b absolute left-0 sm:-left-4 bottom-4 sm:bottom-10"><div class="w-60 rounded-2xl bg-white p-4 text-left shadow-lift">
+  <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">CPAP rental · E0601</p>
+  <div class="mt-3 grid gap-1" style="grid-template-columns:repeat(13,1fr)"><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-500"></span><span class="h-5 rounded bg-teal-100"></span><span class="h-5 rounded bg-teal-100"></span><span class="h-5 rounded bg-teal-100"></span><span class="h-5 rounded bg-teal-100"></span></div>
+  <p class="mt-3 text-xs text-slate-600">Month 9 of 13 · adherence verified</p></div></div>
+  </div>
+  <div class="lg:order-1">
+    <p class="eyebrow text-teal-500">DME & HME</p>
+    <h3 data-split class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-teal-900 sm:text-[44px]">Built for DME and HME, not bolted on</h3>
+    <p data-reveal class="lede mt-5 text-slate-600">Standard written orders, HCPCS modifiers, capped rentals, oxygen and CPAP compliance, and prior authorization checked before the equipment ships. Our team works daily in Brightree, NikoHealth and the other leading DME platforms.</p>
+    <ul data-reveal-group class="mt-8 space-y-3"><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Pre-delivery documentation and prior auth checks</li><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Capped rental, oxygen and CPAP month tracking</li><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>96%+ clean claim rate for HME clients</li></ul>
+  </div>
+</div>
+<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+  <div class="relative ">
+    <div data-img-reveal class="relative mx-auto aspect-square max-w-[520px] overflow-hidden rounded-full bg-teal-100">
+      <img data-parallax="-8" src="assets/img/hero-2.webp" alt="" loading="lazy" class="h-[115%] w-full object-cover">
+    </div>
+    <div class="float-b absolute right-0 sm:-right-4 bottom-4 sm:bottom-10"><div class="w-60 rounded-2xl bg-white p-4 text-left shadow-lift">
+  <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">Weekly report</p>
+  <div class="mt-3 flex h-16 items-end gap-1.5"><span class="flex-1 rounded-t bg-teal-200" style="height:40%"></span><span class="flex-1 rounded-t bg-teal-200" style="height:55%"></span><span class="flex-1 rounded-t bg-teal-200" style="height:48%"></span><span class="flex-1 rounded-t bg-teal-400" style="height:62%"></span><span class="flex-1 rounded-t bg-teal-400" style="height:70%"></span><span class="flex-1 rounded-t bg-teal-500" style="height:78%"></span><span class="flex-1 rounded-t bg-teal-900" style="height:88%"></span></div>
+  <div class="mt-3 flex justify-between text-xs"><span class="text-slate-600">Collections</span><span class="font-semibold text-teal-900"><i class="fa-solid fa-arrow-trend-up text-teal-500" aria-hidden="true"></i> trending up</span></div></div></div>
+  </div>
+  <div class="">
+    <p class="eyebrow text-teal-500">Your team</p>
+    <h3 data-split class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-teal-900 sm:text-[44px]">An extension of your team, on your hours</h3>
+    <p data-reveal class="lede mt-5 text-slate-600">A dedicated account manager in the US time zone, billers trained on your EHR, and weekly reporting on denial rate, AR days and collection rate. Add medical virtual assistants for scheduling, eligibility and referrals.</p>
+    <ul data-reveal-group class="mt-8 space-y-3"><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Dedicated US-time-zone account manager</li><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>Weekly KPI reporting</li><li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/30 text-teal-900"><i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i></span>No setup fee, cancel with 30 days&#x27; notice</li></ul>
+  </div>
+</div></div>
+</section>
+
+<section class="px-3 sm:px-5">
+  <div class="grain relative overflow-hidden rounded-5xl bg-teal-900 py-24 sm:py-32">
+    <div class="blob -left-40 top-0 h-96 w-96 bg-teal-400/25"></div>
+    <div class="wrap relative">
+      <div class=" max-w-3xl">
+  <p class="eyebrow text-mint">How it works</p>
+  <h2 data-split class="h-section mt-4 text-white">From first call to clean claims, in four steps.</h2>
+  
+</div>
+      <div class="relative mt-16">
+        <div class="absolute left-7 right-7 top-7 hidden h-px bg-white/15 lg:block"></div>
+        <div data-draw class="absolute left-7 right-7 top-7 hidden h-px origin-left bg-mint lg:block"></div>
+        <ol data-reveal-group class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"><li class="relative">
+  <span class="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-teal-900 font-mono text-sm text-mint">01</span>
+  <h3 class="mt-6 font-display text-xl font-bold text-white">Free 30-minute audit</h3>
+  <p class="mt-3 text-[15px] leading-relaxed text-teal-100">We review your denial rate against your specialty benchmark and find your top 3 billing gaps. No EHR access needed.</p></li><li class="relative">
+  <span class="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-teal-900 font-mono text-sm text-mint">02</span>
+  <h3 class="mt-6 font-display text-xl font-bold text-white">Written proposal</h3>
+  <p class="mt-3 text-[15px] leading-relaxed text-teal-100">Your exact rate within 4–8%, staffing plan and appeal SLA, delivered in writing within 48 hours.</p></li><li class="relative">
+  <span class="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-teal-900 font-mono text-sm text-mint">03</span>
+  <h3 class="mt-6 font-display text-xl font-bold text-white">Onboard in days</h3>
+  <p class="mt-3 text-[15px] leading-relaxed text-teal-100">We sign your BAA and start inside your existing software. Usually days, never more than 3 weeks.</p></li><li class="relative">
+  <span class="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-teal-900 font-mono text-sm text-mint">04</span>
+  <h3 class="mt-6 font-display text-xl font-bold text-white">Report every week</h3>
+  <p class="mt-3 text-[15px] leading-relaxed text-teal-100">Denial rate, AR days and collection rate, with a US-time-zone account manager on call.</p></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 sm:py-32">
+  <div class="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-6">
+      <div class=" max-w-3xl">
+  <p class="eyebrow text-teal-500">HIPAA-compliant by design</p>
+  <h2 data-split class="h-section mt-4 text-teal-900">Your patient data is protected at every step.</h2>
+  <p data-reveal class="lede mt-5 text-slate-600">Our India-based team works under the same HIPAA standards required of US billing companies, backed by a documented information security program.</p>
+</div>
+      <a href="about/" class="btn-ghost mt-10">How we protect data <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+    </div>
+    <div data-reveal-group class="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+      <div class="card p-7"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-900 text-mint"><i class="fa-solid fa-file-signature " aria-hidden="true"></i></span><h3 class="mt-5 font-display text-lg font-bold text-teal-900">BAA with every client</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Signed before we see any patient data or claim.</p></div><div class="card p-7"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-900 text-mint"><i class="fa-solid fa-lock " aria-hidden="true"></i></span><h3 class="mt-5 font-display text-lg font-bold text-teal-900">Encrypted end to end</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Data encrypted in transit and at rest.</p></div><div class="card p-7"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-900 text-mint"><i class="fa-solid fa-user-lock " aria-hidden="true"></i></span><h3 class="mt-5 font-display text-lg font-bold text-teal-900">Role-based access</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Unique logins, access limited to authorized staff.</p></div><div class="card p-7"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-900 text-mint"><i class="fa-solid fa-graduation-cap " aria-hidden="true"></i></span><h3 class="mt-5 font-display text-lg font-bold text-teal-900">Ongoing HIPAA training</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Regular team training on HIPAA updates and incident response.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-sand py-24 sm:py-32">
+  <div class="wrap">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div class=" max-w-3xl">
+  <p class="eyebrow text-teal-500">Pricing</p>
+  <h2 data-split class="h-section mt-4 text-teal-900">Transparent pricing. You only pay when we collect.</h2>
+  
+</div>
+      <a href="pricing/" class="btn-ghost shrink-0">Full pricing &amp; estimator <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+    </div>
+    <div data-reveal-group class="mt-14 grid gap-5 lg:grid-cols-3">
+      <div class="relative overflow-hidden rounded-4xl bg-teal-900 p-8 text-white shadow-lift sm:p-10">
+        <div class="blob -right-10 -top-10 h-48 w-48 bg-teal-400/40"></div>
+        <p class="eyebrow relative text-mint">Billing &amp; RCM</p>
+        <p class="relative mt-6 font-display text-6xl font-extrabold tracking-tight">4–8%</p>
+        <p class="relative mt-2 text-teal-100">of monthly collections</p>
+        <a href="contact/" class="btn-primary relative mt-10 w-full">Get your exact rate <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+      </div>
+      <div class="rounded-4xl bg-white p-8 shadow-card sm:p-10">
+        <p class="eyebrow text-teal-500">Virtual assistants</p>
+        <p class="mt-6 font-display text-5xl font-extrabold tracking-tight text-teal-900">Hourly / FTE</p>
+        <p class="mt-3 text-slate-600">Typically $3,000–$5,000/month saved per role vs. in-office staff.</p>
+      </div>
+      <div class="rounded-4xl bg-white p-8 shadow-card sm:p-10">
+        <p class="eyebrow text-teal-500">No lock-in</p>
+        <p class="mt-6 font-display text-6xl font-extrabold tracking-tight text-teal-900">$0</p>
+        <p class="mt-3 text-slate-600">Setup fee. No long-term contract, BAA included, works in your existing software.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 sm:py-32">
+  <div class="wrap">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div class=" max-w-3xl">
+  <p class="eyebrow text-teal-500">Insights</p>
+  <h2 data-split class="h-section mt-4 text-teal-900">RCM guides for US providers.</h2>
+  
+</div>
+      <a href="blogs/" class="btn-ghost shrink-0">All insights <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+    </div>
+    <div data-reveal-group class="mt-14 grid gap-10 md:grid-cols-3">
+<a href="https://infhealthcare.com/blogs/how-to-choose-a-dme-billing-company" class="group block">
+  <div class="overflow-hidden rounded-3xl bg-teal-100"><img src="assets/img/blog/the-road-to-efficient-dme-medical-billing-challenges-solutions-and-benefits.jpg" alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"></div>
+  <div class="mt-5 flex items-center gap-3 text-xs"><span class="pill bg-teal-100 text-teal-900">DME Billing</span><span class="font-mono text-slate-500">Dec 9, 2026</span></div>
+  <h3 class="mt-3 font-display text-xl font-bold leading-snug text-teal-900 group-hover:text-crimson">How to choose a DME billing company: 8 criteria and 10 questions to ask</h3>
+  <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-900">Read article <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></span>
+</a>
+<a href="https://infhealthcare.com/blogs/outsourcing-medical-billing-india-hipaa" class="group block">
+  <div class="overflow-hidden rounded-3xl bg-teal-100"><img src="assets/img/blog/outsourcing-medical-billing-india-hipaa.jpg" alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"></div>
+  <div class="mt-5 flex items-center gap-3 text-xs"><span class="pill bg-teal-100 text-teal-900">Compliance</span><span class="font-mono text-slate-500">Aug 3, 2026</span></div>
+  <h3 class="mt-3 font-display text-xl font-bold leading-snug text-teal-900 group-hover:text-crimson">Outsourcing medical billing to India, without the compliance guesswork</h3>
+  <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-900">Read article <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></span>
+</a>
+<a href="https://infhealthcare.com/blogs/medical-virtual-assistant-guide" class="group block">
+  <div class="overflow-hidden rounded-3xl bg-teal-100"><img src="assets/img/blog/medical-virtual-assistant-guide.jpg" alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"></div>
+  <div class="mt-5 flex items-center gap-3 text-xs"><span class="pill bg-teal-100 text-teal-900">Virtual Assistants</span><span class="font-mono text-slate-500">Jul 21, 2026</span></div>
+  <h3 class="mt-3 font-display text-xl font-bold leading-snug text-teal-900 group-hover:text-crimson">Medical virtual assistants: what they do, what they cost, and whether you need one</h3>
+  <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-900">Read article <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" aria-hidden="true"></i></span>
+</a></div>
+  </div>
+</section>
+
+<section class="pb-24 sm:pb-32">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4"><div class=" max-w-3xl">
+  <p class="eyebrow text-teal-500">FAQ</p>
+  <h2 data-split class="h-section mt-4 text-teal-900">Questions providers ask us first.</h2>
+  
+</div></div>
+    <div data-reveal class="lg:col-span-8"><details class="faq group border-b border-slate-200 py-1" open>
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
+    <span class="font-display text-lg font-semibold text-teal-900 sm:text-xl">How much does INF Healthcare charge?</span>
+    <span class="plus mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-900"><i class="fa-solid fa-plus " aria-hidden="true"></i></span>
+  </summary>
+  <p class="pb-6 pr-12 text-[15px] leading-relaxed text-slate-600">Medical billing and RCM is 4% to 8% of monthly collections, set after a free 30-minute audit based on specialty, volume and scope. Virtual assistants are priced hourly or per full-time assistant. There is no setup fee and no long-term contract.</p>
+</details>
+<details class="faq group border-b border-slate-200 py-1">
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
+    <span class="font-display text-lg font-semibold text-teal-900 sm:text-xl">Is outsourcing billing to a team in India HIPAA-compliant?</span>
+    <span class="plus mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-900"><i class="fa-solid fa-plus " aria-hidden="true"></i></span>
+  </summary>
+  <p class="pb-6 pr-12 text-[15px] leading-relaxed text-slate-600">Yes, when it is done properly. INF Healthcare is incorporated in Albany, New York, signs a Business Associate Agreement with every client, and runs every workflow on encrypted systems with role-based access and regular HIPAA training.</p>
+</details>
+<details class="faq group border-b border-slate-200 py-1">
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
+    <span class="font-display text-lg font-semibold text-teal-900 sm:text-xl">Which billing software do you work in?</span>
+    <span class="plus mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-900"><i class="fa-solid fa-plus " aria-hidden="true"></i></span>
+  </summary>
+  <p class="pb-6 pr-12 text-[15px] leading-relaxed text-slate-600">We work inside your existing system, including Brightree, NikoHealth, athenahealth, Epic, eClinicalWorks, AdvancedMD, Tebra and others. There is no data migration.</p>
+</details>
+<details class="faq group border-b border-slate-200 py-1">
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
+    <span class="font-display text-lg font-semibold text-teal-900 sm:text-xl">How long does onboarding take?</span>
+    <span class="plus mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-900"><i class="fa-solid fa-plus " aria-hidden="true"></i></span>
+  </summary>
+  <p class="pb-6 pr-12 text-[15px] leading-relaxed text-slate-600">Usually days, and never more than 3 weeks. We get access to your billing system and clearinghouse, review open AR and payer setup, and agree a cut-over date while older claims are worked down in parallel.</p>
+</details>
+<details class="faq group border-b border-slate-200 py-1">
+  <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
+    <span class="font-display text-lg font-semibold text-teal-900 sm:text-xl">How fast do you work denials?</span>
+    <span class="plus mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-900"><i class="fa-solid fa-plus " aria-hidden="true"></i></span>
+  </summary>
+  <p class="pb-6 pr-12 text-[15px] leading-relaxed text-slate-600">Appeals go out within 48 hours of a denial, and every denial is logged by reason code and payer so recurring causes are fixed upstream.</p>
+</details></div>
+  </div>
+</section>
+
+<section class="px-3 pb-3 sm:px-5 sm:pb-5">
+  <div class="grain relative overflow-hidden rounded-5xl bg-teal-900 px-6 py-20 text-center text-white sm:px-12 sm:py-28">
+    <div class="blob -left-24 -top-24 h-80 w-80 bg-teal-400/40"></div>
+    <div class="blob -bottom-32 right-0 h-96 w-96 bg-crimson/30"></div>
+    <div class="rings absolute inset-0 opacity-60"></div>
+    <div class="relative mx-auto max-w-3xl">
+      <p class="eyebrow text-mint">Free revenue audit</p>
+      <h2 data-split class="h-section mt-5 text-white">Find out how much revenue your practice is losing</h2>
+      <p data-reveal class="lede mx-auto mt-6 max-w-2xl text-teal-100">A free 30-minute call with an RCM specialist. We review your denials and AR, find your top 3 revenue leaks, and send you a written summary to keep, with no obligation.</p>
+      <div data-reveal class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href="contact/" class="btn-primary">Book a free audit <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
+        <a href="tel:+18883996525" class="btn-ghost-light tabular-nums"><i class="fa-solid fa-phone text-xs" aria-hidden="true"></i> +1 (888) 399-6525</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="relative overflow-hidden bg-teal-950 text-white">
+  <div class="wrap relative z-10 pt-20 sm:pt-28">
+    <div class="grid gap-12 border-b border-white/10 pb-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-mint">INF Healthcare</p>
+        <p class="mt-5 max-w-sm font-display text-2xl font-semibold leading-snug">HIPAA-compliant medical billing and RCM for US practices, DME/HME suppliers and hospitals.</p>
+        <div class="mt-8 flex flex-wrap gap-2">
+          <span class="pill bg-white/10 text-teal-100"><i class="fa-solid fa-shield-halved " aria-hidden="true"></i> HIPAA · BAA signed</span>
+          <span class="pill bg-white/10 text-teal-100"><i class="fa-solid fa-calendar " aria-hidden="true"></i> Since 2019</span>
+        </div>
+      </div>
+      <div class="lg:col-span-3"><p class="eyebrow text-teal-400">Services</p><ul class="mt-5 space-y-2.5 text-[15px]"><li><a class="link-u text-teal-200 hover:text-white" href="./services/denial-management-services/">Denial Management Services</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/hospital-billing-services/">Hospital Billing Services</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/revenue-cycle-management/">Revenue Cycle Management</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/medical-billing-services/">Medical Billing Services</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/medical-virtual-assistant/">Medical Virtual Assistant</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/physician-billing-services/">Physician Billing Services</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/hme-billing-services/">HME Billing Services</a></li><li><a class="link-u text-teal-200 hover:text-white" href="./services/dme-billing-services/">DME Billing Services</a></li></ul></div>
+      <div class="lg:col-span-2"><p class="eyebrow text-teal-400">Company</p><ul class="mt-5 space-y-2.5 text-[15px]">
+        <li><a class="link-u text-teal-200 hover:text-white" href="./about/">About</a></li>
+        <li><a class="link-u text-teal-200 hover:text-white" href="./pricing/">Pricing</a></li>
+        <li><a class="link-u text-teal-200 hover:text-white" href="./blogs/">Insights</a></li>
+        <li><a class="link-u text-teal-200 hover:text-white" href="./contact/">Contact</a></li>
+        <li><a class="link-u text-teal-200 hover:text-white" href="https://infhealthcare.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="link-u text-teal-200 hover:text-white" href="https://infhealthcare.com/terms-and-conditions">Terms</a></li></ul></div>
+      <div class="lg:col-span-3"><p class="eyebrow text-teal-400">Talk to us</p>
+        <a href="tel:+18883996525" class="mt-5 block font-display text-2xl font-bold tabular-nums hover:text-mint">+1 (888) 399-6525</a>
+        <a href="mailto:info@infhealthcare.com" class="mt-2 block text-teal-200 hover:text-white">info@infhealthcare.com</a>
+        <div class="mt-6 space-y-4 text-sm text-teal-200">
+          <p><span class="block font-semibold text-white">Albany office</span>600 Broadway, Ste 200 #5035, Albany, NY 12207</p>
+          <p><span class="block font-semibold text-white">New York office</span>600 Broadway, Ste 200 #5035, New York, NY 10012</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col gap-4 py-8 text-sm text-teal-200 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 INF Healthcare LLC. All rights reserved.</p>
+      <div class="flex gap-3">
+        <a href="https://www.linkedin.com/company/infhealthcare" aria-label="LinkedIn" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.facebook.com/" aria-label="Facebook" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" aria-label="Instagram" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+  <p aria-hidden="true" data-drift class="outline-word pointer-events-none select-none whitespace-nowrap pb-4 text-center font-display text-[14.5vw] font-extrabold leading-[0.8]">INF&nbsp;HEALTHCARE</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="./assets/motion.js"></script>
+</body>
+</html>
