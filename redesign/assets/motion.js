@@ -72,22 +72,48 @@
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }));
 
-  /* ---------- article: reading progress, TOC highlight, sticky mobile CTA ---------- */
+  /* ---------- article chapters: one section at a time ---------- */
+  const art = $('[data-chapters]');
+  const chapters = art ? $$('[data-chapter]', art) : [];
+  const tabs = $$('[data-chapter-tab]');
+  let chapIdx = 0;
+  const showChapter = (i, scroll) => {
+    if (!chapters.length) return;
+    chapIdx = Math.max(0, Math.min(chapters.length - 1, i));
+    chapters.forEach((c, j) => c.classList.toggle('is-current', j === chapIdx));
+    tabs.forEach((t) => t.classList.toggle('is-active', +t.dataset.chapterTab === chapIdx));
+    const num = $('[data-chapter-num]'); if (num) num.textContent = chapIdx + 1;
+    const cb = $('[data-chapter-bar]'); if (cb) cb.style.width = ((chapIdx + 1) / chapters.length * 100) + '%';
+    const chip = $('.chap-chip.is-active'); if (chip) chip.parentElement.scrollTo({ left: chip.offsetLeft - 20, behavior: scroll ? 'smooth' : 'auto' });
+    if (scroll) {
+      const y = art.getBoundingClientRect().top + window.scrollY - (innerWidth < 1024 ? 160 : 150);
+      if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(y, { duration: 0.9 }); } else window.scrollTo({ top: y, behavior: 'smooth' });
+      const h = $('h2[id]', chapters[chapIdx]); if (h) history.replaceState(null, '', '#' + h.id);
+      if (window.gsap) gsap.fromTo(chapters[chapIdx], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+    }
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 50);
+  };
+  if (chapters.length > 1) {
+    document.documentElement.classList.add('js-chapters');
+    const fromHash = location.hash && chapters.findIndex((c) => c.querySelector(location.hash.replace(/[^#\w-]/g, '')));
+    showChapter(fromHash > 0 ? fromHash : 0, false);
+    $$('[data-chapter-tab], [data-chapter-go]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      showChapter(+(a.dataset.chapterTab ?? a.dataset.chapterGo), true);
+    }, true));
+  }
+
+  /* ---------- article: reading progress + sticky mobile CTA ---------- */
   const bar = $('[data-progress]');
-  const article = $('.prose-inf');
-  const tocLinks = $$('[data-toc-link]');
   const sticky = $('[data-sticky-cta]');
   const lead = $('#lead');
   const articleScroll = () => {
-    if (bar && article) {
-      const r = article.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.3 - r.top) / r.height));
+    if (bar && art) {
+      const cur = chapters.length ? chapters[chapIdx] : art;
+      const r = cur.getBoundingClientRect();
+      const within = Math.min(1, Math.max(0, (innerHeight * 0.3 - r.top) / Math.max(1, r.height)));
+      const p = chapters.length ? (chapIdx + within) / chapters.length : within;
       bar.style.transform = `scaleX(${p})`;
-    }
-    if (tocLinks.length) {
-      let cur = null;
-      tocLinks.forEach((a) => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < 160) cur = a; });
-      tocLinks.forEach((a) => a.classList.toggle('is-active', a === cur));
     }
     if (sticky && lead) {
       const past = lead.getBoundingClientRect().bottom < 0;
