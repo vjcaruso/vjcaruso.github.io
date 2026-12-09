@@ -68,6 +68,66 @@
     window.__lenis ? window.__lenis.scrollTo(t, { offset: -140 }) : t.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
 
+  /* ---------- hero: rotating audience word ---------- */
+  const rot = $('[data-rotator]');
+  const words = rot ? rot.dataset.words.split('|') : [];
+
+  /* ---------- hero: live activity feed ---------- */
+  const feed = $('[data-feed]');
+  const cycleFeed = () => {
+    const items = $$('[data-feed-item]', feed);
+    const nextHidden = items.find((li, i) => i >= 3);
+    if (!nextHidden) return;
+    const lastVisible = items[2];
+    lastVisible.classList.add('hidden');
+    feed.insertBefore(nextHidden, feed.firstElementChild);
+    nextHidden.classList.remove('hidden');
+    feed.appendChild(lastVisible);
+    if (window.gsap && !reduce) gsap.from(nextHidden, { y: -18, opacity: 0, duration: 0.6, ease: 'power3.out' });
+  };
+
+  /* ---------- hero: claim moving through the pipeline ---------- */
+  const stages = $$('[data-stage]');
+  const pipe = $('[data-pipe]');
+  const claimStatus = $('[data-claim-status]');
+  const stageNames = ['Eligibility', 'Coding', 'Submitted', 'Paid'];
+  let stageIdx = 0, claimNo = 20418;
+  const stepPipeline = () => {
+    if (!stages.length) return;
+    if (stageIdx > 3) {
+      stageIdx = 0; claimNo += 7;
+      const lbl = claimStatus && claimStatus.parentElement.firstElementChild;
+      if (lbl) lbl.textContent = 'Claim #A-' + claimNo;
+    }
+    stages.forEach((s, i) => { s.classList.toggle('is-done', i < stageIdx); s.classList.toggle('is-active', i === stageIdx); });
+    if (pipe) pipe.style.width = (stageIdx / 3 * 75) + '%';
+    if (claimStatus) {
+      claimStatus.textContent = stageIdx === 3 ? 'Paid · $1,240' : stageNames[stageIdx];
+      claimStatus.classList.toggle('text-crimson', stageIdx === 3);
+    }
+    stageIdx++;
+  };
+  if (pipe) pipe.style.transition = 'width .8s cubic-bezier(.4,0,.2,1)';
+
+  if (!reduce) {
+    if (rot) {
+      let wi = 0;
+      setInterval(() => {
+        wi = (wi + 1) % words.length;
+        if (window.gsap) {
+          gsap.to(rot, { yPercent: -110, opacity: 0, duration: 0.35, ease: 'power2.in', onComplete: () => {
+            rot.textContent = words[wi];
+            gsap.fromTo(rot, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
+          } });
+        } else rot.textContent = words[wi];
+      }, 2600);
+    }
+    if (feed) setInterval(cycleFeed, 2800);
+    if (stages.length) { stepPipeline(); setInterval(stepPipeline, 1500); }
+  } else if (stages.length) {
+    stageIdx = 3; stepPipeline();
+  }
+
   if (reduce || !window.gsap) {
     window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
     return;
@@ -116,6 +176,39 @@
       tl.from($$('[data-hero-fade]', hero), { y: 24, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.45);
       tl.from($$('[data-hero-media]', hero), { scale: 0.86, opacity: 0, duration: 1.4, ease: 'expo.out' }, 0.2);
       tl.from($$('[data-chip]', hero), { y: 30, scale: 0.9, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'back.out(1.6)' }, 0.8);
+      const cards = $$('[data-card]', hero);
+      if (cards.length) {
+        tl.from(cards, { y: 60, opacity: 0, scale: 0.94, duration: 1.1, stagger: 0.12, ease: 'expo.out' }, 0.35);
+        const line = $('[data-line]', hero);
+        if (line) {
+          const len = line.getTotalLength();
+          tl.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0.7);
+          tl.from($('[data-area]', hero), { opacity: 0, duration: 1.2 }, 1.4);
+          tl.from($('[data-dot]', hero), { scale: 0, transformOrigin: 'center', duration: 0.5, ease: 'back.out(3)' }, 2.3);
+        }
+        tl.fromTo($('[data-ring]', hero), { strokeDashoffset: 213.6 }, { strokeDashoffset: 8.5, duration: 1.8, ease: 'power3.out' }, 0.9);
+        tl.from($('[data-appeal]', hero), { width: '0%', duration: 1.6, ease: 'power3.out' }, 1.1);
+        $$('[data-count]', hero).forEach((el) => {
+          const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, o = { v: 0 };
+          el.removeAttribute('data-count');
+          tl.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = o.v.toFixed(dec); } }, 0.8);
+        });
+
+        /* pointer parallax (desktop pointers only) */
+        if (window.matchMedia('(pointer: fine)').matches) {
+          const layers = $$('[data-depth]', hero).map((el) => ({ el, d: parseFloat(el.dataset.depth),
+            x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3.out' }) }));
+          hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+            layers.forEach((l) => { l.x(nx * l.d * 22); l.y(ny * l.d * 22); });
+          });
+          hero.addEventListener('pointerleave', () => layers.forEach((l) => { l.x(0); l.y(0); }));
+        }
+      }
+      /* hero content drifts up and fades as you scroll away */
+      gsap.to($('[data-hero-media]', hero), { yPercent: -8, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     }
 
     $$('[data-split]').forEach((el) => splitReveal(el));

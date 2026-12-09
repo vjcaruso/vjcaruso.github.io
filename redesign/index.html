@@ -47,15 +47,17 @@
 </header>
 <main id="main">
 
-<section data-hero class="grain relative overflow-hidden bg-teal-900 text-white">
-  <div class="blob -right-40 -top-40 h-[560px] w-[560px] bg-teal-400/30"></div>
-  <div class="blob -bottom-60 left-1/4 h-[480px] w-[480px] bg-mint/10"></div>
-  <div class="rings absolute -right-[20%] top-0 h-[140%] w-[90%] opacity-70"></div>
-  <div class="wrap relative grid items-center gap-14 pb-40 pt-36 sm:pt-44 lg:grid-cols-12 lg:pb-56 lg:pt-48">
-    <div class="lg:col-span-7">
-      <p data-hero-fade class="eyebrow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-mint"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span>Medical billing &amp; RCM · Since 2019</p>
-      <h1 data-hero-title class="h-display mt-7 text-white">Medical billing that pays for itself.</h1>
-      <p data-hero-fade class="lede mt-7 max-w-xl text-teal-100">HIPAA-compliant billing and revenue cycle management for US practices, DME/HME suppliers and hospitals. 4–8% of collections, no setup fee, no long-term contract.</p>
+<section data-hero class="relative overflow-hidden bg-teal-950 text-white">
+  <div class="hero-mesh absolute inset-0"></div>
+  <div class="hero-grid absolute inset-0"></div>
+  <div class="grain absolute inset-0"></div>
+  <div class="wrap relative grid items-center gap-16 pb-40 pt-36 sm:pt-44 lg:grid-cols-12 lg:gap-10 lg:pb-56 lg:pt-44">
+    <div class="lg:col-span-6">
+      <p data-hero-fade class="eyebrow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-mint"><span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-mint"></span></span>Medical billing &amp; RCM · Since 2019</p>
+      <h1 data-hero-title class="h-display mt-7 text-white lg:text-[68px]">Medical billing that <span class="text-mint">pays for itself.</span></h1>
+      <p data-hero-fade class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-xl font-semibold text-teal-100 sm:text-2xl">Built for
+        <span class="relative inline-flex h-[1.5em] w-[11.5em] items-center overflow-hidden rounded-xl border border-white/10 bg-white/10 px-3 text-white"><span data-rotator data-words="DME &amp; HME suppliers|physician groups|hospitals|specialty clinics" class="block whitespace-nowrap">DME &amp; HME suppliers</span></span></p>
+      <p data-hero-fade class="lede mt-6 max-w-xl text-teal-100">HIPAA-compliant billing and revenue cycle management for US providers. 4–8% of collections, no setup fee, no long-term contract.</p>
       <div data-hero-fade class="mt-10 flex flex-wrap gap-3">
         <a href="contact/" class="btn-primary">Book a free audit <span class="arrow"><i class="fa-solid fa-arrow-right " aria-hidden="true"></i><i class="fa-solid fa-arrow-right " aria-hidden="true"></i></span></a>
         <a href="pricing/" class="btn-ghost-light">See pricing</a>
@@ -66,17 +68,86 @@
         <span class="inline-flex items-center gap-2"><i class="fa-solid fa-location-dot text-mint" aria-hidden="true"></i> Albany &amp; New York, NY</span>
       </div>
     </div>
-    <div class="relative lg:col-span-5">
-      <div data-hero-media class="relative mx-auto aspect-[4/5] w-full max-w-[320px] sm:max-w-[420px]">
-        <div class="absolute inset-0 rounded-[48%_52%_46%_54%/55%_45%_55%_45%] bg-gradient-to-br from-teal-400/60 to-teal-800"></div>
-        <img src="assets/img/about-us.webp" alt="INF Healthcare billing specialist" class="relative h-full w-full rounded-[48%_52%_46%_54%/55%_45%_55%_45%] object-cover object-top" width="420" height="525">
-        
-  <div data-chip class="chip float-a absolute left-0 top-[14%] sm:-left-10"><span class="ico"><i class="fa-solid fa-clock " aria-hidden="true"></i></span>Appeals sent in 48 hrs</div>
-  <div data-chip class="chip float-b absolute right-0 top-[38%] sm:-right-8"><span class="ico"><i class="fa-solid fa-circle-check " aria-hidden="true"></i></span>96%+ HME clean claims</div>
-  <div data-chip class="chip float-c absolute left-0 bottom-[18%] sm:-left-6"><span class="ico"><i class="fa-solid fa-laptop-medical " aria-hidden="true"></i></span>Works inside your EHR</div>
-  <div data-chip class="chip float-a absolute bottom-[2%] right-[6%]"><span class="ico"><i class="fa-solid fa-shield-halved " aria-hidden="true"></i></span>HIPAA · BAA signed</div>
-      </div>
+    <div class="relative lg:col-span-6">
+<div data-hero-media class="relative mx-auto h-[480px] w-full max-w-[580px] sm:h-[600px]" aria-label="Illustrative revenue cycle dashboard" role="img">
+  <div class="absolute left-1/2 top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-400/20 blur-3xl"></div>
+
+  <!-- collections card -->
+  <div data-depth="0.4" data-card class="absolute left-[2%] right-[2%] top-[19%] rounded-3xl sm:top-[13%] border border-white/60 bg-white p-5 text-ink shadow-[0_40px_80px_-24px_rgba(0,0,0,.55)] sm:left-[9%] sm:right-[7%] sm:p-6">
+    <div class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-900 text-[11px] text-mint"><i class="fa-solid fa-chart-line " aria-hidden="true"></i></span><span class="text-[13px] font-semibold">Revenue cycle</span>
+      <span class="pill ml-2 bg-teal-50 font-mono text-[10px] text-teal-700"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500"></span>LIVE</span></div>
+    <div class="mt-5 flex items-end justify-between gap-4">
+      <div><p class="text-[11px] text-slate-500">Collections, this month</p>
+        <p class="mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-[36px]">$<span data-count="184.6">184.6</span>K</p></div>
+      <span class="pill mb-1 bg-mint/25 text-[11px] text-teal-900"><i class="fa-solid fa-arrow-trend-up text-[10px]" aria-hidden="true"></i> 12.4%</span>
     </div>
+    <svg viewBox="0 0 320 110" class="mt-4 block h-auto w-full overflow-visible" aria-hidden="true">
+      <defs><linearGradient id="hv-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4DA1A9" stop-opacity=".35"/><stop offset="1" stop-color="#4DA1A9" stop-opacity="0"/></linearGradient></defs>
+      <path data-area d="M0.0,96.3 L18.8,90.6 L37.6,92.5 L56.5,82.9 L75.3,84.8 L94.1,75.2 L112.9,78.1 L131.8,67.5 L150.6,70.4 L169.4,59.8 L188.2,54.1 L207.1,57.0 L225.9,46.4 L244.7,38.7 L263.5,33.0 L282.4,34.9 L301.2,23.4 L320.0,15.7 L320,110 L0,110 Z" fill="url(#hv-fill)"/>
+      <path data-line d="M0.0,96.3 L18.8,90.6 L37.6,92.5 L56.5,82.9 L75.3,84.8 L94.1,75.2 L112.9,78.1 L131.8,67.5 L150.6,70.4 L169.4,59.8 L188.2,54.1 L207.1,57.0 L225.9,46.4 L244.7,38.7 L263.5,33.0 L282.4,34.9 L301.2,23.4 L320.0,15.7" fill="none" stroke="#0B5A68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle data-dot cx="320.0" cy="15.7" r="5" fill="#9E0B0F" stroke="#fff" stroke-width="2.5"/>
+    </svg>
+  </div>
+
+  <!-- denial appeal card -->
+  <div data-depth="1.6" data-card class="float-b absolute right-0 top-0 w-[205px] rounded-2xl bg-white p-4 text-ink shadow-lift sm:-right-3 sm:w-[225px]">
+    <div class="flex items-center justify-between"><span class="font-mono text-[10px] uppercase tracking-widest text-crimson">Denial · CO-197</span><i class="fa-solid fa-bolt text-[11px] text-crimson" aria-hidden="true"></i></div>
+    <p class="mt-1.5 text-[13px] font-semibold">Missing prior auth</p>
+    <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div data-appeal class="h-full w-[92%] rounded-full bg-gradient-to-r from-teal-500 to-mint"></div></div>
+    <p class="mt-2 flex items-center justify-between text-[11px] text-slate-500"><span>Appeal sent</span><span class="font-semibold text-teal-700">46 hrs</span></p>
+  </div>
+
+  <!-- clean claim ring -->
+  <div data-depth="1.2" data-card class="float-a absolute left-0 top-[44%] hidden w-[150px] rounded-2xl border border-white/15 bg-teal-900/85 p-4 shadow-lift backdrop-blur-xl sm:block sm:-left-4">
+    <div class="relative mx-auto h-20 w-20">
+      <svg viewBox="0 0 80 80" class="h-full w-full -rotate-90" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+        <circle data-ring cx="40" cy="40" r="34" fill="none" stroke="#7ED6C8" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="8.5"/></svg>
+      <span class="absolute inset-0 flex items-center justify-center font-display text-xl font-extrabold text-white"><span data-count="96">96</span>%</span>
+    </div>
+    <p class="mt-3 text-center text-[11px] leading-tight text-teal-100">HME clean<br>claim rate</p>
+  </div>
+
+  <!-- claim pipeline -->
+  <div data-depth="1" data-card class="absolute bottom-[3%] left-0 w-[92%] rounded-2xl bg-white p-4 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,.5)] sm:bottom-[2%] sm:left-[3%] sm:w-[52%]">
+    <div class="flex items-center justify-between"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Claim #A-20418</p><p data-claim-status class="font-mono text-[11px] font-semibold text-teal-700">Eligibility</p></div>
+    <div class="relative mt-4 grid grid-cols-4">
+      <div class="absolute left-[12.5%] right-[12.5%] top-[18px] h-0.5 rounded bg-slate-100"></div>
+      <div data-pipe class="absolute left-[12.5%] top-[18px] h-0.5 w-0 rounded bg-teal-500"></div>
+      <div class="relative z-10 flex flex-col items-center gap-2 text-center">
+      <span data-stage class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[13px] text-slate-400 shadow-sm transition-colors duration-300"><i class="fa-solid fa-id-card " aria-hidden="true"></i></span>
+      <span class="text-[11px] font-semibold text-slate-500">Eligibility</span></div><div class="relative z-10 flex flex-col items-center gap-2 text-center">
+      <span data-stage class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[13px] text-slate-400 shadow-sm transition-colors duration-300"><i class="fa-solid fa-code " aria-hidden="true"></i></span>
+      <span class="text-[11px] font-semibold text-slate-500">Coding</span></div><div class="relative z-10 flex flex-col items-center gap-2 text-center">
+      <span data-stage class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[13px] text-slate-400 shadow-sm transition-colors duration-300"><i class="fa-solid fa-paper-plane " aria-hidden="true"></i></span>
+      <span class="text-[11px] font-semibold text-slate-500">Submitted</span></div><div class="relative z-10 flex flex-col items-center gap-2 text-center">
+      <span data-stage class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[13px] text-slate-400 shadow-sm transition-colors duration-300"><i class="fa-solid fa-circle-dollar-to-slot " aria-hidden="true"></i></span>
+      <span class="text-[11px] font-semibold text-slate-500">Paid</span></div>
+    </div>
+  </div>
+
+  <!-- live activity feed -->
+  <div data-depth="2" data-card class="absolute bottom-[12%] right-0 hidden w-[265px] rounded-2xl bg-white px-4 pb-2 pt-3 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,.5)] sm:block sm:-right-3">
+    <p class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span>Activity</span><span class="font-mono normal-case tracking-normal text-slate-400">just now</span></p>
+    <ul data-feed class="mt-1 divide-y divide-slate-100"><li data-feed-item class="flex items-center gap-3 py-2.5">
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[13px] text-teal-700"><i class="fa-solid fa-circle-check " aria-hidden="true"></i></span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold text-ink">Claim paid</span><span class="block truncate text-[11px] text-slate-500">Medicare Part B</span></span>
+      <span class="font-mono text-[11px] font-semibold text-teal-700">$1,240</span></li><li data-feed-item class="flex items-center gap-3 py-2.5">
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[13px] text-teal-700"><i class="fa-solid fa-id-card " aria-hidden="true"></i></span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold text-ink">Eligibility verified</span><span class="block truncate text-[11px] text-slate-500">Aetna PPO</span></span>
+      <span class="font-mono text-[11px] font-semibold text-teal-700">Active</span></li><li data-feed-item class="flex items-center gap-3 py-2.5">
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[13px] text-teal-700"><i class="fa-solid fa-file-signature " aria-hidden="true"></i></span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold text-ink">Auth approved</span><span class="block truncate text-[11px] text-slate-500">E0601 · CPAP</span></span>
+      <span class="font-mono text-[11px] font-semibold text-teal-700">Approved</span></li><li data-feed-item class="flex items-center gap-3 py-2.5 hidden">
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[13px] text-teal-700"><i class="fa-solid fa-rotate " aria-hidden="true"></i></span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold text-ink">Denial appealed</span><span class="block truncate text-[11px] text-slate-500">CO-197 · 46 hrs</span></span>
+      <span class="font-mono text-[11px] font-semibold text-teal-700">Sent</span></li><li data-feed-item class="flex items-center gap-3 py-2.5 hidden">
+      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[13px] text-teal-700"><i class="fa-solid fa-circle-check " aria-hidden="true"></i></span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[13px] font-semibold text-ink">ERA posted</span><span class="block truncate text-[11px] text-slate-500">BCBS · 14 claims</span></span>
+      <span class="font-mono text-[11px] font-semibold text-teal-700">$8,912</span></li></ul>
+  </div>
+
+  <p class="absolute -bottom-8 right-0 font-mono text-[10px] uppercase tracking-widest text-teal-200/50">Illustrative dashboard</p>
+</div></div>
   </div>
 </section>
 
