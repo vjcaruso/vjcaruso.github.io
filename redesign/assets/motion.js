@@ -57,8 +57,46 @@
   $$('form[data-demo]').forEach((f) => f.addEventListener('submit', (e) => {
     e.preventDefault();
     const msg = $('[data-demo-msg]', f);
-    if (msg) { msg.hidden = false; }
+    if (!msg) return;
+    const bad = $$('input[required]', f).find((i) => !i.checkValidity());
+    if (bad) { bad.focus(); bad.reportValidity(); return; }
+    msg.hidden = false; msg.classList.remove('hidden'); msg.classList.add('flex');
   }));
+
+  /* ---------- blog index category filter ---------- */
+  const grid = $('[data-blog-grid]');
+  $$('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
+    $$('[data-filter]').forEach((b) => b.classList.toggle('is-on', b === btn));
+    const c = btn.dataset.filter;
+    $$('[data-cat]', grid).forEach((card) => { card.style.display = c === 'All' || card.dataset.cat === c ? '' : 'none'; });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }));
+
+  /* ---------- article: reading progress, TOC highlight, sticky mobile CTA ---------- */
+  const bar = $('[data-progress]');
+  const article = $('.prose-inf');
+  const tocLinks = $$('[data-toc-link]');
+  const sticky = $('[data-sticky-cta]');
+  const lead = $('#lead');
+  const articleScroll = () => {
+    if (bar && article) {
+      const r = article.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.3 - r.top) / r.height));
+      bar.style.transform = `scaleX(${p})`;
+    }
+    if (tocLinks.length) {
+      let cur = null;
+      tocLinks.forEach((a) => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < 160) cur = a; });
+      tocLinks.forEach((a) => a.classList.toggle('is-active', a === cur));
+    }
+    if (sticky && lead) {
+      const past = lead.getBoundingClientRect().bottom < 0;
+      const footerForm = $('#lead-footer');
+      const nearEnd = footerForm && footerForm.getBoundingClientRect().top < innerHeight;
+      sticky.style.transform = past && !nearEnd ? 'translateY(0)' : '';
+    }
+  };
+  if (bar || sticky) { window.addEventListener('scroll', articleScroll, { passive: true }); articleScroll(); }
 
   /* ---------- services list click -> scroll to card ---------- */
   $$('[data-svc-target]').forEach((a) => a.addEventListener('click', (e) => {
