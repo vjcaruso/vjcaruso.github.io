@@ -243,10 +243,10 @@
           });
           hero.addEventListener('pointerleave', () => layers.forEach((l) => { l.x(0); l.y(0); }));
         }
+        /* dashboard drifts up as you scroll away (home hero only) */
+        gsap.to($('[data-hero-media]', hero), { yPercent: -8, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       }
-      /* hero content drifts up and fades as you scroll away */
-      gsap.to($('[data-hero-media]', hero), { yPercent: -8, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     }
 
     $$('[data-split]').forEach((el) => splitReveal(el));
