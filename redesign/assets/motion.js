@@ -21,7 +21,6 @@
       const open = root.classList.toggle('menu-open');
       menuBtn.setAttribute('aria-expanded', open);
       document.body.style.overflow = open ? 'hidden' : '';
-      if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
     });
   }
 
@@ -87,7 +86,7 @@
     const chip = $('.chap-chip.is-active'); if (chip) chip.parentElement.scrollTo({ left: chip.offsetLeft - 20, behavior: scroll ? 'smooth' : 'auto' });
     if (scroll) {
       const y = art.getBoundingClientRect().top + window.scrollY - (innerWidth < 1024 ? 160 : 150);
-      if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(y, { duration: 0.9 }); } else window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: 'smooth' });
       const h = $('h2[id]', chapters[chapIdx]); if (h) history.replaceState(null, '', '#' + h.id);
       if (window.gsap) gsap.fromTo(chapters[chapIdx], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
     }
@@ -129,7 +128,7 @@
     const t = document.getElementById(a.dataset.svcTarget);
     if (!t) return;
     e.preventDefault();
-    window.__lenis ? window.__lenis.scrollTo(t, { offset: -140 }) : t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
 
   /* ---------- hero: rotating audience word ---------- */
@@ -201,22 +200,8 @@
   gsap.registerPlugin(ScrollTrigger);
   if (window.SplitText) gsap.registerPlugin(SplitText);
 
-  /* smooth scroll */
-  if (window.Lenis) {
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    window.__lenis = lenis;
-    lenis.on('scroll', (e) => { ScrollTrigger.update(); onScroll(e.scroll); });
-    window.addEventListener('scroll', () => ScrollTrigger.update(), { passive: true });
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (id.length < 2 || !$(id)) return;
-      e.preventDefault(); lenis.scrollTo(id, { offset: -110 });
-    }));
-  } else {
-    window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
-  }
+  /* native scrolling (no smooth-scroll library): fastest, no input lag */
+  window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
 
   const ease = 'power4.out';
 
@@ -230,51 +215,38 @@
     });
   };
 
-  document.fonts.ready.then(() => {
-    /* hero intro timeline */
-    const hero = $('[data-hero]');
-    if (hero) {
-      const tl = gsap.timeline({ defaults: { ease } });
-      const h1 = $('[data-hero-title]', hero);
-      if (h1) tl.add(splitReveal(h1, 0.1, false), 0);
-      tl.from($$('[data-hero-fade]', hero), { y: 24, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.45);
-      tl.from($$('[data-hero-media]', hero), { scale: 0.86, opacity: 0, duration: 1.4, ease: 'expo.out' }, 0.2);
-      tl.from($$('[data-chip]', hero), { y: 30, scale: 0.9, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'back.out(1.6)' }, 0.8);
-      const cards = $$('[data-card]', hero);
-      if (cards.length) {
-        tl.from(cards, { y: 60, opacity: 0, scale: 0.94, duration: 1.1, stagger: 0.12, ease: 'expo.out' }, 0.35);
-        const line = $('[data-line]', hero);
-        if (line) {
-          const len = line.getTotalLength();
-          tl.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0.7);
-          tl.from($('[data-area]', hero), { opacity: 0, duration: 1.2 }, 1.4);
-          tl.from($('[data-dot]', hero), { scale: 0, transformOrigin: 'center', duration: 0.5, ease: 'back.out(3)' }, 2.3);
-        }
-        tl.fromTo($('[data-ring]', hero), { strokeDashoffset: 213.6 }, { strokeDashoffset: 8.5, duration: 1.8, ease: 'power3.out' }, 0.9);
-        tl.from($('[data-appeal]', hero), { width: '0%', duration: 1.6, ease: 'power3.out' }, 1.1);
-        $$('[data-count]', hero).forEach((el) => {
-          const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, o = { v: 0 };
-          el.removeAttribute('data-count');
-          tl.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = o.v.toFixed(dec); } }, 0.8);
-        });
-
-        /* pointer parallax (desktop pointers only) */
-        if (window.matchMedia('(pointer: fine)').matches) {
-          const layers = $$('[data-depth]', hero).map((el) => ({ el, d: parseFloat(el.dataset.depth),
-            x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3.out' }) }));
-          hero.addEventListener('pointermove', (e) => {
-            const r = hero.getBoundingClientRect();
-            const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-            layers.forEach((l) => { l.x(nx * l.d * 22); l.y(ny * l.d * 22); });
-          });
-          hero.addEventListener('pointerleave', () => layers.forEach((l) => { l.x(0); l.y(0); }));
-        }
-        /* dashboard drifts up as you scroll away (home hero only) */
-        gsap.to($('[data-hero-media]', hero), { yPercent: -8, ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      }
+  /* hero: entrance is pure CSS; JS only animates the dashboard details */
+  const hero = $('[data-hero]');
+  if (hero && $$('[data-card]', hero).length) {
+    const tl = gsap.timeline({ defaults: { ease } });
+    const line = $('[data-line]', hero);
+    if (line) {
+      const len = line.getTotalLength();
+      tl.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 0.3);
+      tl.from($('[data-area]', hero), { opacity: 0, duration: 1 }, 0.9);
+      tl.from($('[data-dot]', hero), { scale: 0, transformOrigin: 'center', duration: 0.5, ease: 'back.out(3)' }, 1.7);
     }
+    tl.fromTo($('[data-ring]', hero), { strokeDashoffset: 213.6 }, { strokeDashoffset: 8.5, duration: 1.6, ease: 'power3.out' }, 0.4);
+    tl.from($('[data-appeal]', hero), { width: '0%', duration: 1.4, ease: 'power3.out' }, 0.6);
+    $$('[data-count]', hero).forEach((el) => {
+      const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, o = { v: 0 };
+      el.removeAttribute('data-count');
+      tl.to(o, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = o.v.toFixed(dec); } }, 0.3);
+    });
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const layers = $$('[data-depth]', hero).map((el) => ({ el, d: parseFloat(el.dataset.depth),
+        x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3.out' }) }));
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        layers.forEach((l) => { l.x(nx * l.d * 22); l.y(ny * l.d * 22); });
+      });
+      hero.addEventListener('pointerleave', () => layers.forEach((l) => { l.x(0); l.y(0); }));
+    }
+  }
 
+  /* below-the-fold effects wait for fonts so split lines are measured correctly */
+  document.fonts.ready.then(() => {
     $$('[data-split]').forEach((el) => splitReveal(el));
 
     $$('[data-reveal]').forEach((el) => gsap.from(el, {
